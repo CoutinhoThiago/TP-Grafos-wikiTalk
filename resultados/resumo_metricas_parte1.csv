@@ -1,0 +1,22 @@
+﻿metrica,valor,observacao
+vertices,2394385,Número de vértices no grafo original direcionado.
+arestas_direcionadas,5021410,Número de arestas no grafo original direcionado.
+grau_entrada_minimo,0,Grau de entrada.
+grau_entrada_maximo,3311,Grau de entrada.
+grau_entrada_medio,2.0971606487678462,Grau de entrada.
+grau_saida_minimo,0,Grau de saída.
+grau_saida_maximo,100022,Grau de saída.
+grau_saida_medio,2.0971606487678462,Grau de saída.
+grau_total_minimo,1,Grau total = entrada + saída.
+grau_total_maximo,100032,Grau total = entrada + saída.
+grau_total_medio,4.1943212975356925,Grau total = entrada + saída.
+densidade_direcionada,8.758664645135644e-07,E / (V * (V - 1)); sem considerar laços.
+vertices_isolados,0,Vértices com grau total igual a zero.
+componentes_fracas,2555,Componentes após ignorar a direção.
+maior_componente_fraca_vertices,2388953,Maior componente fraca.
+componentes_fortes,2281879,Componentes com conectividade em ambos os sentidos.
+maior_componente_forte_vertices,111881,Maior componente fortemente conexa.
+lacos_no_grafo_original,0,Arestas de um vértice para ele mesmo.
+arestas_paralelas_no_grafo_original,0,Arestas repetidas com mesma origem e destino.
+diametro_exato_grafo_total,não definido em grafo desconexo,Será estimado na maior componente fraca.
+raio_exato_grafo_total,não definido em grafo desconexo,Será estimado na maior componente fraca.

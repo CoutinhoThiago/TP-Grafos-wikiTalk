@@ -1,0 +1,2 @@
+﻿vertices_remanescentes,arestas_remanescentes,maior_componente_vertices,maior_componente_fracao_remanescente,maior_componente_fracao_original,numero_componentes,distancia_media_amostral,fontes_distancia_utilizadas,metodo_calculo_distancia,vertices_isolados,fracao_vertices_isolados,cenario,repeticao
+2388953,4656682,2388953,1.0,1.0,1,3.7396223113733553,5,estimativa: 5 fontes uniformemente sorteadas,0,0.0,baseline,0

@@ -1,0 +1,29 @@
+# Ambientes e caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.nbc
+*.nbi
+
+# IDEs
+.vscode/
+.idea/
+
+# Sistemas operacionais
+.DS_Store
+Thumbs.db
+
+# Temporarios
+*.tmp
+*.log
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+*.toc
+
+# Nao ignorar os resultados entregues: eles fazem parte da reproducibilidade.

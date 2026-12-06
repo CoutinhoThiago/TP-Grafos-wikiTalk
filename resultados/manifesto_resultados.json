@@ -1,0 +1,10 @@
+{
+  "matricula": "219217086",
+  "dataset": "G36 wiki-Talk",
+  "vertices": 2394385,
+  "arestas_direcionadas": 5021410,
+  "sha256_dataset": "0f3fd7bb8435ad0d46bd3cd06d2fb947c72d298a9310c8ce82b4d29ef973fb9f",
+  "verificacoes": 24,
+  "falhas": 0,
+  "status": "APROVADO"
+}

@@ -1,0 +1,4 @@
+﻿tipo_grau,xmin_percentil90,inclinacao_ccdf,gamma_estimado,r2_linear,vertices_grau_positivo,vertices_totais_denominador,pontos_na_cauda,vertices_na_cauda,observacao
+entrada,3,-1.5498346080300491,2.549834608030049,0.9325166999246487,2369181,2394385,692,260652,"Ajuste linear descritivo log-log da CCDF; denominador inclui todos os vertices, inclusive grau zero. R2 nao comprova lei de potencia; nao foi feito teste KS/MLE formal."
+saida,20,-1.0634943814672737,2.0634943814672737,0.9306234212346501,147602,2394385,1728,14826,"Ajuste linear descritivo log-log da CCDF; denominador inclui todos os vertices, inclusive grau zero. R2 nao comprova lei de potencia; nao foi feito teste KS/MLE formal."
+total,3,-1.0726831893417348,2.072683189341735,0.9371779951455688,2394385,2394385,1932,291675,"Ajuste linear descritivo log-log da CCDF; denominador inclui todos os vertices, inclusive grau zero. R2 nao comprova lei de potencia; nao foi feito teste KS/MLE formal."

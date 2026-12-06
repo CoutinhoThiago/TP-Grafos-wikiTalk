@@ -1,0 +1,6 @@
+# Execute com Python 3.11 a 3.13 em ambiente virtual.
+igraph>=1.0,<2.0
+numpy>=2.0,<3.0
+scipy>=1.15,<2.0
+matplotlib>=3.8,<4.0
+numba>=0.60,<1.0

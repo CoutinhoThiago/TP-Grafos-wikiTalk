@@ -1,0 +1,11 @@
+﻿metrica,valor,observacao
+vertices_componente,2388953,Maior componente fraca projetada como nao direcionada simples.
+arestas_projecao,4656682,Arestas reciprocas colapsadas; lacos e paralelas removidos.
+grau_medio_projecao,3.8985128631664163,Obtido pela estrutura CSR da projecao.
+L_real_estimado,3.839445476510202,"Media das distancias medias de 20 fontes por BFS manual em CSR; estimativa amostral, nao valor exato global."
+L_ER_aproximado,10.794074643935948,Aproximacao analitica ln(n)/ln(<k>) para ER com mesmo n e grau medio.
+C_real_estimado,0.059441863247140736,"Media local calculada manualmente em 1000 vertices, semente 42; mesma amostra da Parte I."
+C_ER_aproximado,1.6318925048165121e-06,"Para ER, clustering esperado aproximadamente p=<k>/(n-1)."
+L_real_sobre_L_ER,0.3556993631378287,Razao observada/ER; menor que 1 indica caminhos observados mais curtos que a aproximacao ER.
+C_real_sobre_C_ER,36425.10954103825,Razao entre clustering observado e esperado no ER aproximado.
+indice_sigma_heuristico,102404.20230081776,Indicador auxiliar (C/C_ER)/(L/L_ER); interpretado com cautela devido a amostragens e aproximacoes.

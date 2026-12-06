@@ -1,0 +1,10 @@
+﻿metrica,valor
+vertices_nao_isolados,2394385
+conectividade_fraca_verificada_por_BFS_manual,False
+vertices_com_grau_saida_maior_entrada,27509
+vertices_com_grau_entrada_maior_saida,1753064
+vertices_com_diferenca_de_grau_invalida,579845
+todos_balanceados,False
+trilha_euleriana_direcionada,False
+circuito_euleriano_direcionado,False
+justificativa,Foram verificados os graus de entrada/saida e a conectividade fraca entre vertices ativos por BFS manual; isolados nao afetam a decisao.

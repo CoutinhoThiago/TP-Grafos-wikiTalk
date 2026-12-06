@@ -1,0 +1,10 @@
+﻿metrica,valor,observacao
+distancia_media_amostral,3.839445476510202,"Media de distancias de 20 fontes, calculada por BFS manual em CSR; semente 42."
+diametro_amostral_limite_inferior,8,Maior excentricidade encontrada na amostra; limite inferior do diametro real. BFS manual.
+raio_amostral_limite_superior,7,Menor excentricidade encontrada na amostra; limite superior do raio real. BFS manual.
+quantidade_fontes_caminhos,20,Fontes sorteadas com semente fixa 42.
+tempo_calculo_caminhos_segundos,5.2118481999968935,Tempo total das buscas de distâncias.
+clusterizacao_media_amostral,0.059441863247140736,"Media local na mesma amostra uniforme fixa de 1000 vertices, semente 42; sincronizada com clusterizacao_manual_amostra.csv e Parte III."
+tamanho_amostra_clusterizacao,1000,Amostra uniforme inicial na maior componente.
+vertices_excluidos_amostra_clusterizacao,0,Excluídos pelo limite de grau documentado.
+triangulos_totais,nao calculado exatamente,Nao foi realizada contagem independente exata; a estimativa auxiliar por transitividade esta documentada em triangulos_parte1.csv.

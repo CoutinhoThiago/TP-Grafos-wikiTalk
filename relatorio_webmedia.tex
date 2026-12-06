@@ -1,0 +1,297 @@
+\documentclass[sigconf]{webmedia}
+
+% Baseado no template oficial WebMedia 2026.
+% Não alterar margens, fontes ou espaçamentos do template.
+\settopmatter{printacmref=false, printfolios=false}
+\setevent{webmedia}
+\proceedingsDetails[WebMedia'2026]{Proceedings of the Brazilian Symposium on Multimedia and the Web}{2026}{Lavras/MG, Brazil}
+\ISSN{2966-2753}
+
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+
+\begin{document}
+
+\title[Análise da rede wiki-Talk]{Análise Estrutural, Algorítmica e de Robustez da Rede Direcionada wiki-Talk do SNAP}
+
+\author{Thiago Coutinho Sousa Silva}
+\authornote{Matrícula: 219217086.}
+\affiliation{%
+  \institution{Universidade Federal da Bahia -- Instituto de Computação}
+  \city{Salvador}
+  \state{Bahia}
+  \country{Brasil}
+}
+\renewcommand{\shortauthors}{Sousa Silva}
+
+\begin{abstract}
+This paper presents a structural, algorithmic, and robustness analysis of the directed Wikipedia Talk network (wiki-Talk) from the Stanford Network Analysis Project (SNAP). The graph was assigned using the enrollment-number mapping rule defined in the course assignment, resulting in graph G36, with 2,394,385 vertices and 5,021,410 directed edges. The study preserves edge direction for degree, component, traversal, and directed-algorithm analyses. For path, clustering, triangle-estimation, and robustness experiments, it uses the largest weakly connected component projected onto a simple undirected graph. The experiments include nine algorithms, a manual small-world analysis, a descriptive complementary cumulative degree distribution, and random and targeted removal of 5\% of the vertices. The degree-targeted experiment is a single static attack, in which the ranking is computed before removals. The results show a highly concentrated degree distribution and a marked difference between random failures and targeted attacks: random removal preserves, on average, about 91.46\% of the original largest component, whereas the targeted attack reduces the largest remaining component to eight vertices. The small-world evidence is strong in terms of clustering and short paths, although the observed mean path length is substantially below the Erdős--Rényi approximation and therefore does not satisfy a strict near-equality interpretation of that criterion. Limitations related to sampling, approximate metrics, unit edge weights, and the descriptive power-law fit are discussed.
+\end{abstract}
+
+\keywords{wiki-Talk, complex networks, directed graphs, small-world networks, network robustness, power-law distributions}
+
+\maketitle
+
+\section*{Resumo}
+Este trabalho apresenta uma análise estrutural, algorítmica e de robustez da rede direcionada wiki-Talk, disponibilizada pelo Stanford Network Analysis Project (SNAP). A regra de mapeamento da matrícula indicada no enunciado atribuiu ao estudante o grafo G36, com 2.394.385 vértices e 5.021.410 arestas direcionadas. A direção das arestas foi preservada nas análises de graus, componentes, buscas e algoritmos direcionados. Para caminhos, clusterização, estimativa de triângulos e robustez, foi utilizada a maior componente fracamente conexa, projetada em um grafo não direcionado simples. Foram avaliados nove algoritmos, propriedades small-world, a distribuição acumulada complementar dos graus e a remoção aleatória e direcionada de 5\% dos vértices. O ataque direcionado foi estático: o ranking por grau foi calculado uma única vez, antes das remoções. O principal resultado é a forte vulnerabilidade a ataques direcionados: enquanto falhas aleatórias preservam, em média, 91,46\% da maior componente original, a remoção dos vértices de maior grau reduz a maior componente restante a apenas oito vértices. Os resultados são discutidos considerando as aproximações e limitações de amostragem adotadas.
+
+\section{Introdução}
+Redes complexas permitem representar sistemas nos quais entidades se relacionam por meio de conexões. Em redes sociais e de comunicação, os vértices podem representar usuários e as arestas representam interações entre eles. A análise estrutural dessas redes permite investigar concentração de conexões, agrupamentos locais, caminhos, conectividade e vulnerabilidade a remoções \cite{newman2010}.
+
+O objetivo deste trabalho é aplicar conceitos de teoria dos grafos a um conjunto de dados real do SNAP, realizando o tratamento necessário, calculando propriedades estruturais, implementando algoritmos estudados na disciplina e interpretando os resultados. O estudo também investiga se a rede apresenta características de small-world, se a distribuição de graus é compatível com uma lei de potência e como a conectividade se comporta sob falhas aleatórias e ataques direcionados.
+
+\section{Seleção e descrição do grafo}
+\subsection{Determinação pela matrícula}
+O enunciado determina o grafo por meio da função
+\begin{equation}
+ f(M)=\left(\left(\sum_i d_i\right)(m_2+1)\right)\bmod 129,
+\end{equation}
+onde $d_i$ são os dígitos da matrícula e $m_2$ representa seus dois últimos dígitos. Para a matrícula 219217086, a soma dos dígitos é 36 e os dois últimos dígitos formam 86. Assim,
+\[
+ f(M)=(36\times 87)\bmod 129=3132\bmod 129=36.
+\]
+Portanto, o grafo atribuído é o G36, correspondente à rede wiki-Talk.
+
+\subsection{Significado dos dados}
+Segundo a documentação do SNAP, a rede wiki-Talk foi construída a partir de edições em páginas de discussão de usuários da Wikipedia até janeiro de 2008. Cada vértice representa um usuário; uma aresta direcionada $i\rightarrow j$ indica que o usuário $i$ editou ao menos uma vez a página de discussão do usuário $j$ \cite{snapWikiTalk}. O dataset contém 2.394.385 vértices e 5.021.410 arestas direcionadas.
+
+\section{Tratamento dos dados e metodologia}
+\subsection{Representações utilizadas}
+O arquivo comprimido \texttt{wiki-Talk.txt.gz} foi lido como uma lista de pares origem--destino. O cabeçalho do arquivo foi conferido e a quantidade de linhas de arestas foi comparada com a contagem declarada pelo SNAP. O grafo original foi construído como direcionado.
+
+A orientação foi preservada para graus de entrada e saída, componentes fortemente conexas, buscas no sentido das arestas e algoritmos direcionados. As análises de caminhos, clusterização, triângulos e robustez foram realizadas sobre a maior componente fracamente conexa, convertida em um grafo não direcionado simples. Nessa projeção, arestas recíprocas são representadas por uma única aresta não direcionada. O grafo original não apresenta laços nem arestas paralelas segundo as verificações registradas.
+
+A maior componente fracamente conexa possui 2.388.953 vértices. A projeção simples correspondente possui 4.656.682 arestas não direcionadas. Os arquivos CSV de resultados preservam a lista completa dos tamanhos de todas as componentes fracas e fortes.
+
+\subsection{Métricas estruturais}
+A densidade direcionada foi calculada por $D=E/[V(V-1)]$. Os graus de entrada, saída e total foram calculados separadamente. As componentes fracas e fortes foram identificadas no grafo direcionado.
+
+Para as distâncias na maior componente, foram selecionadas 20 fontes com semente fixa 42. A partir de cada fonte, uma busca em largura (BFS) manual foi executada sobre a representação CSR da projeção não direcionada. A média das distâncias obtidas é, portanto, uma estimativa amostral. O maior valor de excentricidade observado fornece um limite inferior para o diâmetro; o menor valor observado fornece um limite superior para o raio.
+
+O coeficiente local de clusterização foi calculado manualmente em uma amostra uniforme de 1.000 vértices sorteados de toda a maior componente, com semente 42. Para um vértice $v$ de grau $k_v\geq 2$, foi utilizada a expressão
+\begin{equation}
+ C_v=\frac{2E(N(v))}{k_v(k_v-1)},
+\end{equation}
+onde $E(N(v))$ é o número de arestas existentes entre os vizinhos de $v$. Pela convenção adotada no código, vértices com grau inferior a 2 recebem $C_v=0$. Na amostra, 732 dos 1.000 vértices tinham grau 1 e, portanto, contribuíram com zero para a média; os outros 268 tinham grau pelo menos 2. Nenhum vértice foi excluído pelo limite operacional de grau 2.000: o maior grau observado na amostra foi 1.507. Assim, o valor reportado ($0{,}05944$) é a média dos 1.000 coeficientes, incluindo os zeros dos vértices de grau 1.
+
+A contagem exata de triângulos não foi implementada de forma independente. O projeto registra uma estimativa auxiliar de aproximadamente 9.203.514 triângulos, reconstruída a partir do coeficiente de transitividade global; esse valor não deve ser interpretado como contagem exata própria.
+
+\subsection{Algoritmos e medição de tempo}
+Foram avaliados BFS, DFS, Tarjan, Dijkstra, Bellman--Ford, Floyd--Warshall, Prim e Kruskal, além da verificação de eulerianidade. As implementações seguem as análises clássicas de algoritmos em grafos \cite{cormen2022}. Cada algoritmo passou por uma etapa de aquecimento, excluída das medições. Em seguida, foram realizadas 30 medições para calcular a média, o desvio-padrão e o intervalo de confiança de 95\%. Como $n=30$, foi usada a aproximação normal indicada no enunciado:
+\begin{equation}
+ IC_{95\%}=\bar{x}\pm 1{,}96\frac{s}{\sqrt{n}}.
+\end{equation}
+
+O dataset não contém pesos de arestas. Assim, para Dijkstra, Bellman--Ford, Floyd--Warshall, Prim e Kruskal, cada aresta recebeu peso unitário, interpretado como custo de um passo de comunicação. Dijkstra e Bellman--Ford foram executados em uma amostra direcionada de 600 vértices e 781 arestas; Tarjan usou a mesma amostra. Floyd--Warshall foi limitado a 80 vértices e 153 arestas. Prim e Kruskal foram executados em uma projeção não direcionada de 2.500 vértices e 3.177 arestas. BFS, DFS e a verificação de eulerianidade foram medidos no grafo original completo.
+
+\subsection{Small-world e lei de potência}
+A comparação small-world utilizou a maior componente fracamente conexa projetada como grafo simples não direcionado. A distância média real foi estimada por BFS manual a partir de 20 fontes. Para a referência de Erdős--Rényi \cite{erdosRenyi1959}, foi usada a aproximação $L_{ER}\approx\ln(n)/\ln(\langle k\rangle)$ e $C_{ER}\approx p=\langle k\rangle/(n-1)$. A propriedade small-world é discutida segundo a combinação de caminhos curtos e clusterização elevada, originalmente estudada por Watts e Strogatz \cite{wattsStrogatz1998}.
+
+A distribuição de graus foi analisada por meio da função de distribuição acumulada complementar (CCDF), $P(K\geq k)$. O denominador considera todos os vértices do grafo, inclusive aqueles com grau zero. Para cada tipo de grau, o corte $k_{\min}$ foi definido operacionalmente pelo percentil 90 da distribuição dos graus positivos. Em seguida, ajustou-se uma reta aos pontos da cauda em escala log--log. Se a distribuição de probabilidade segue $P(K=k)\propto k^{-\gamma}$, sua CCDF apresenta inclinação assintótica $b=-(\gamma-1)$; por isso, o código converte a inclinação ajustada por $\gamma=1-b$. Os valores de $\gamma$ da Tabela~\ref{tab:powerlaw} referem-se, portanto, ao expoente da distribuição de probabilidade, e não diretamente à inclinação da CCDF. O corte por percentil é uma escolha descritiva, não uma estimativa inferencial de $k_{\min}$. O ajuste não substitui estimação por máxima verossimilhança e comparação de aderência, por exemplo pelo procedimento de Clauset, Shalizi e Newman; assim, os valores de $R^2$ são evidências exploratórias, não comprovação de lei de potência \cite{barabasiAlbert1999,clauset2009}.
+
+\subsection{Experimentos de robustez}
+Os experimentos de robustez foram conduzidos na maior componente fracamente conexa projetada como grafo não direcionado simples, inicialmente com 2.388.953 vértices. Em cada cenário, foram removidos 119.447 vértices, aproximadamente 5\% dessa componente. No cenário aleatório, foram realizadas 30 repetições independentes, com seleção uniforme dos vértices. No ataque direcionado, foram removidos os 5\% de vértices com maior grau total na projeção. Esse ataque é estático: os graus foram calculados uma única vez na rede original, antes da remoção, e o ranking não foi recalculado durante o processo. Em caso de empate, foi utilizado o índice local crescente. Portanto, o experimento não representa um ataque adaptativo.
+
+Após cada remoção, foram calculados o tamanho da maior componente, o número de componentes, a quantidade e a fração de vértices isolados e a distância média na maior componente. Nas falhas aleatórias, a distância média foi estimada com cinco fontes por repetição. No ataque direcionado, a maior componente residual possuía oito vértices, permitindo calcular a distância usando todos eles.
+
+\section{Resultados da análise estrutural}
+A Tabela~\ref{tab:estrutura} resume as métricas estruturais obrigatórias. O grafo apresenta densidade muito baixa, mas quase todos os vértices pertencem a uma única componente fracamente conexa. Em contraste, a maior componente fortemente conexa contém apenas cerca de 4,67\% dos vértices totais. Na amostra usada para clusterização, 73,2\% dos vértices tinham grau 1 e receberam coeficiente local zero; por isso, a média de 0,05944 deve ser interpretada como a média sobre a amostra inteira, incluindo esses vértices de baixo grau.
+
+\begin{table*}[t]
+\caption{Resumo da análise estrutural do grafo original e da maior componente.}
+\label{tab:estrutura}
+\small
+\begin{tabular}{p{4.0cm}p{3.1cm}p{8.3cm}}
+\toprule
+Métrica & Resultado & Método ou interpretação \\
+\midrule
+Número de vértices & 2.394.385 & Grafo direcionado original. \\
+Número de arestas & 5.021.410 & Arestas direcionadas do arquivo SNAP. \\
+Densidade direcionada & $8{,}7587\times 10^{-7}$ & $E/[V(V-1)]$. \\
+Vértices isolados & 0 & Grau total mínimo igual a 1. \\
+Laços / arestas paralelas & 0 / 0 & Verificação no grafo original. \\
+Componentes fracamente conexas & 2.555 & Direção ignorada para conectividade fraca. \\
+Maior componente fraca & 2.388.953 vértices & 99,77\% dos vértices originais. \\
+Componentes fortemente conexas & 2.281.879 & Direção preservada. \\
+Maior componente forte & 111.881 vértices & 4,67\% dos vértices originais. \\
+Distância média & 3,8394 & Estimativa por 20 fontes na maior componente. \\
+Diâmetro & Pelo menos 8 & Limite inferior obtido por amostragem de fontes. \\
+Raio & No máximo 7 & Limite superior obtido por amostragem de fontes. \\
+Clusterização média local & 0,05944 & Média manual em amostra uniforme de 1.000 vértices. \\
+Triângulos & Não contado exatamente & Estimativa auxiliar: aproximadamente 9.203.514, derivada da transitividade. \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+A Tabela~\ref{tab:graus} apresenta os graus. As médias de entrada e saída são iguais porque cada aresta direcionada contribui uma unidade para o grau de saída de sua origem e uma unidade para o grau de entrada de seu destino. O grau total máximo de 100.032 pertence ao vértice 3215, que se destaca como hub na visualização reduzida.
+
+\begin{table}[t]
+\caption{Distribuição resumida dos graus no grafo direcionado.}
+\label{tab:graus}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Tipo & Mínimo & Máximo & Média \\
+\midrule
+Entrada & 0 & 3.311 & 2,0972 \\
+Saída & 0 & 100.022 & 2,0972 \\
+Total & 1 & 100.032 & 4,1943 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A assimetria entre os graus de entrada e saída é expressiva: 2.246.783 vértices possuem grau de saída zero, enquanto 25.204 possuem grau de entrada zero. A distribuição acumulada complementar é apresentada na Figura~\ref{fig:ccdf}. A cauda da distribuição é aproximadamente linear na escala log--log para os limiares adotados, mas isso não basta para afirmar que o grafo segue uma lei de potência.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{resultados/ccdf_graus_loglog.png}
+  \caption{CCDF dos graus de entrada, saída e total. O denominador inclui todos os vértices, inclusive grau zero.}
+  \Description{Gráfico log-log das distribuições acumuladas complementares dos graus de entrada, saída e total da rede wiki-Talk.}
+  \label{fig:ccdf}
+\end{figure}
+
+A Figura~\ref{fig:hub} não representa o grafo inteiro; ela mostra uma vizinhança reduzida de 150 vértices em torno do vértice 3215, com 149 arestas. O objetivo é ilustrar visualmente a concentração de conexões em um hub, e não substituir uma visualização global da rede.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{resultados/visualizacao_subgrafo_3215.png}
+  \caption{Subgrafo direcionado reduzido em torno do vértice de maior grau total, 3215.}
+  \Description{Visualização radial de um subgrafo com 150 vértices e 149 arestas, centrado no vértice 3215.}
+  \label{fig:hub}
+\end{figure}
+
+\subsection{Comparação com estatísticas públicas do SNAP}
+A página oficial do SNAP informa os mesmos números de vértices, arestas, maior componente fraca e maior componente forte encontrados no projeto. A documentação também registra 9.203.519 triângulos e diâmetro 9 para o dataset \cite{snapWikiTalk}. A estimativa auxiliar deste trabalho, 9.203.514, é próxima desse valor, mas não é uma contagem independente exata. Da mesma forma, a documentação apresenta coeficiente médio de clusterização 0,0526, enquanto este projeto obteve 0,05944 em uma amostra uniforme de 1.000 vértices. Como os métodos de obtenção não são idênticos, os dois coeficientes não devem ser tratados como medidas diretamente equivalentes. O limite inferior amostral de diâmetro igual a 8 é compatível com o valor 9 informado pelo SNAP.
+
+\section{Resultados dos algoritmos}
+A Tabela~\ref{tab:algoritmos} resume os tempos médios, desvios-padrão, intervalos de confiança e complexidades teóricas registrados na versão de execução entregue em \texttt{resultados/tempos\_algoritmos\_parte2.csv}. Os tempos estão em milissegundos. Cada algoritmo foi medido em 30 repetições, após uma execução de aquecimento descartada. A leitura do arquivo GZIP, a construção do grafo e a preparação das estruturas de adjacência/CSR ocorreram antes do trecho cronometrado. Assim, os valores representam a execução da rotina do algoritmo sobre a instância já preparada. BFS e DFS utilizam implementações iterativas em CSR compiladas por Numba; a compilação inicial é absorvida pela execução de aquecimento e não integra as 30 medições.
+
+\begin{table*}[t]
+\caption{Tempos observados e complexidades dos algoritmos da Parte II. Os intervalos de confiança são de 95\%.}
+\label{tab:algoritmos}
+\scriptsize
+\begin{tabular}{p{2.6cm}p{3.2cm}p{2.2cm}p{2.8cm}p{3.4cm}}
+\toprule
+Algoritmo & Instância & Média $\pm$ DP (ms) & IC 95\% (ms) & Complexidade teórica \\
+\midrule
+BFS manual (CSR/Numba) & Grafo direcionado completo; $V=2.394.385$, $E=5.021.410$; fonte 3215 & 86,025 $\pm$ 23,814 & [77,503; 94,546] & $\mathcal{O}(V+E)$ \\
+DFS manual (CSR/Numba) & Grafo direcionado completo; $V=2.394.385$, $E=5.021.410$; fonte 3215 & 179,853 $\pm$ 30,655 & [168,883; 190,823] & $\mathcal{O}(V+E)$ \\
+Eulerianidade & Grafo direcionado completo; $V=2.394.385$, $E=5.021.410$ & 1.067,694 $\pm$ 144,832 & [1.015,868; 1.119,521] & $\mathcal{O}(V+E)$ \\
+Tarjan & Amostra direcionada; $V=600$, $E=781$ & 0,532 $\pm$ 0,309 & [0,421; 0,642] & $\mathcal{O}(V+E)$ \\
+Dijkstra & Amostra direcionada; $V=600$, $E=781$ & 0,400 $\pm$ 0,120 & [0,357; 0,443] & $\mathcal{O}((V+E)\log V)$ \\
+Bellman--Ford & Amostra direcionada; $V=600$, $E=781$ & 0,286 $\pm$ 0,047 & [0,269; 0,303] & $\mathcal{O}(VE)$ \\
+Floyd--Warshall & Amostra direcionada; $V=80$, $E=153$ & 8,688 $\pm$ 2,250 & [7,882; 9,493] & $\mathcal{O}(V^3)$ tempo; $\mathcal{O}(V^2)$ memória \\
+Prim & Projeção não direcionada; $V=2.500$, $E=3.177$ & 2,118 $\pm$ 0,543 & [1,924; 2,312] & $\mathcal{O}(E\log V)$ \\
+Kruskal & Projeção não direcionada; $V=2.500$, $E=3.177$ & 2,491 $\pm$ 0,573 & [2,286; 2,696] & $\mathcal{O}(E\log E)$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+A BFS e a DFS, iniciadas no vértice 3215 e percorrendo as arestas no sentido original, alcançaram 2.354.316 vértices. Esse total é inferior ao tamanho da maior componente fracamente conexa, pois a busca direcionada não pode necessariamente alcançar todos os vértices conectados quando a direção é ignorada.
+
+A verificação de eulerianidade concluiu que o grafo completo não possui trilha nem circuito euleriano direcionado. A conectividade fraca entre os vértices ativos foi reprovada pela BFS manual. Além disso, 579.845 vértices ativos apresentam diferença entre grau de saída e de entrada fora de $\{-1,0,1\}$; foram encontrados 27.509 vértices com diferença $+1$ e 1.753.064 com diferença $-1$. Portanto, as condições de conectividade e de balanceamento necessárias não são satisfeitas. O resultado de Tarjan na amostra de 600 vértices foi de 581 componentes fortemente conexas. Dijkstra e Bellman--Ford alcançaram os mesmos 600 vértices e produziram as mesmas distâncias no cenário de pesos unitários. Floyd--Warshall identificou 1.265 pares ordenados com caminho na matriz $80\times80$. Prim e Kruskal produziram árvores geradoras com 2.499 arestas e custo total 2.499 na amostra não direcionada de pesos unitários.
+
+Os tempos dos algoritmos não devem ser comparados sem considerar as dimensões diferentes das instâncias. Em particular, Tarjan, Dijkstra e Bellman--Ford foram medidos em 600 vértices; Floyd--Warshall em 80; Prim e Kruskal em 2.500. Essas restrições foram adotadas para manter os experimentos computacionalmente viáveis. Os pesos unitários permitem testar os algoritmos, mas não representam custos reais de comunicação.
+
+\section{Small-world e lei de potência}
+\subsection{Comparação com Erdős--Rényi}
+Na projeção não direcionada da maior componente fraca, o número de vértices é 2.388.953, o número de arestas é 4.656.682 e o grau médio é 3,8985. A distância média estimada por 20 fontes foi $L=3{,}8394$, enquanto a aproximação para o modelo Erdős--Rényi foi $L_{ER}=10{,}7941$. A razão $L/L_{ER}=0{,}3557$ indica caminhos observados consideravelmente menores que a aproximação aleatória.
+
+O coeficiente médio local amostral foi $C=0{,}05944$, comparado à aproximação $C_{ER}=0{,}0000016319$. A razão $C/C_{ER}$ é aproximadamente 36.425. Portanto, há forte evidência de agrupamento local muito superior ao esperado no modelo ER. A Figura~\ref{fig:smallworld} apresenta a comparação.
+
+Segundo o critério descrito no enunciado, uma rede small-world combina caminhos médios aproximadamente comparáveis aos de uma rede aleatória equivalente e clusterização muito maior. Neste experimento, o segundo critério é atendido de maneira expressiva; entretanto, a distância observada é substancialmente menor, e não aproximadamente igual, à referência ER. Assim, o resultado é melhor descrito como forte evidência de propriedades small-world-like -- agrupamento elevado e caminhos curtos -- sem afirmar que a comparação satisfaz literalmente a igualdade aproximada de comprimentos.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{resultados/small_world_comparacao.png}
+  \caption{Comparação entre a maior componente da wiki-Talk e a aproximação de Erdős--Rényi.}
+  \Description{Dois gráficos de barras comparam a distância média e o coeficiente de clusterização da wiki-Talk e da referência Erdős--Rényi aproximada.}
+  \label{fig:smallworld}
+\end{figure}
+
+\subsection{Distribuição de graus e lei de potência}
+Ajustes descritivos na CCDF produziram os expoentes apresentados na Tabela~\ref{tab:powerlaw}. O expoente estimado para o grau de entrada foi 2,5498, para o grau de saída 2,0635 e para o grau total 2,0727. Os valores de $R^2$ variaram de 0,9306 a 0,9372.
+
+\begin{table}[t]
+\caption{Ajuste descritivo da CCDF em escala log--log; $\gamma$ é o expoente convertido para $P(K=k)\propto k^{-\gamma}$.}
+\label{tab:powerlaw}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Tipo de grau & $\gamma$ & $R^2$ & $k_{\min}$ (P90) \\
+\midrule
+Entrada & 2,5498 & 0,9325 & 3 \\
+Saída & 2,0635 & 0,9306 & 20 \\
+Total & 2,0727 & 0,9372 & 3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Os ajustes sugerem caudas pesadas e concentração de conexões em poucos vértices. Contudo, o $R^2$ de uma regressão log--log não comprova uma lei de potência. Não foram executados ajuste por máxima verossimilhança, estimativa formal de $k_{\min}$ nem teste de aderência. A conclusão apropriada é, portanto, que os resultados são compatíveis com uma cauda pesada em análise exploratória, e não que a hipótese de lei de potência foi estatisticamente confirmada.
+
+\section{Robustez a falhas e ataques direcionados}
+A remoção aleatória preservou, em média, 2.184.862,9 vértices na maior componente, equivalentes a 91,46\% do tamanho da maior componente inicial. O desvio-padrão da fração preservada foi 0,00619. A maior componente remanescente após a remoção aleatória correspondeu, em média, a 96,27\% dos vértices que permaneceram no grafo. Em média, surgiram 84.419 componentes e 84.233 vértices isolados.
+
+No ataque direcionado por grau, a maior componente residual ficou com apenas oito vértices, ou aproximadamente $3{,}35\times10^{-6}$ da componente inicial. O número de componentes aumentou para 2.255.940 e 2.244.354 vértices remanescentes ficaram isolados, correspondendo a 98,89\% dos vértices após o ataque. A comparação está resumida na Tabela~\ref{tab:robustez} e na Figura~\ref{fig:robustez}.
+
+\begin{table*}[t]
+\caption{Resultados de robustez após remover aproximadamente 5\% dos vértices da maior componente inicial.}
+\label{tab:robustez}
+\small
+\begin{tabular}{p{4.2cm}p{4.8cm}p{4.8cm}}
+\toprule
+Métrica & Falha aleatória (média $\pm$ DP, 30 repetições) & Ataque direcionado (uma execução) \\
+\midrule
+Maior componente (vértices) & 2.184.862,9 $\pm$ 14.789,8 & 8 \\
+Fração da componente original & 0,91457 $\pm$ 0,00619 & $3{,}35\times10^{-6}$ \\
+Número de componentes & 84.419,4 $\pm$ 14.775,6 & 2.255.940 \\
+Vértices isolados & 84.232,5 $\pm$ 14.766,4 & 2.244.354 \\
+Fração de isolados no grafo residual & 0,03711 $\pm$ 0,00651 & 0,98892 \\
+Distância média na maior componente & 3,9187 $\pm$ 0,1261 & 2,0357 (exata na componente de 8 vértices) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.9\textwidth]{resultados/boxplot_robustez.png}
+  \caption{Distribuição das métricas após falhas aleatórias e valores observados no ataque direcionado por grau. Nas falhas aleatórias, os marcadores de média são acompanhados de desvio-padrão.}
+  \Description{Quatro boxplots comparam maior componente, número de componentes, distância média e fração de vértices isolados para falhas aleatórias e ataque direcionado.}
+  \label{fig:robustez}
+\end{figure*}
+
+Os resultados mostram que a rede é relativamente resistente à remoção uniforme de vértices, mas extremamente vulnerável à remoção dos vértices de maior grau. O resultado é consistente com a presença de hubs: vértices muito conectados mantêm uma parcela importante da estrutura global. A centralidade usada no ataque foi o grau total na projeção não direcionada simples, calculado uma única vez antes da remoção (ataque estático). A distância média das falhas aleatórias foi estimada por cinco fontes em cada repetição, enquanto no ataque direcionado foram usadas todas as oito fontes da componente restante; portanto, a precisão dessas duas estimativas não é idêntica. Como o ataque direcionado foi executado uma única vez, seus valores descrevem esse cenário determinístico e não uma média de várias repetições.
+
+\section{Discussão crítica e respostas obrigatórias}
+\subsection{O grafo apresenta características small-world?}
+Os resultados indicam clusterização local aproximadamente 36 mil vezes superior à aproximação ER e uma distância média estimada cerca de 0,356 vezes a distância esperada no modelo aleatório. Isso evidencia agrupamento local e caminhos curtos. Entretanto, como o comprimento médio não é aproximadamente igual ao de ER, a resposta deve ser qualificada: há fortes características small-world-like, mas o critério estrito apresentado no enunciado não é satisfeito de maneira literal para a razão de caminhos.
+
+\subsection{A distribuição de graus sugere lei de potência?}
+A CCDF apresenta trechos aproximadamente lineares em escala log--log, com expoentes descritivos entre 2,06 e 2,55 e $R^2$ próximos de 0,93. Isso sugere uma distribuição heterogênea com cauda pesada, mas não confirma estatisticamente uma lei de potência. Um estudo conclusivo exigiria estimação por máxima verossimilhança e testes de aderência.
+
+\subsection{O grafo é robusto à remoção aleatória e ao ataque direcionado?}
+O grafo é mais resistente às falhas aleatórias do que ao ataque direcionado. A remoção aleatória de 5\% dos vértices preservou, em média, 91,46\% da maior componente inicial. Já a remoção dos 5\% de maior grau fragmentou quase toda a componente, deixando uma maior componente de apenas oito vértices. A escolha da centralidade por grau é adequada para investigar a importância dos hubs, mas outras centralidades, como intermediação ou PageRank, poderiam produzir ataques diferentes.
+
+\subsection{Qual foi a descoberta mais interessante?}
+A descoberta mais relevante é a assimetria entre falhas aleatórias e ataques direcionados. A rede contém um grande componente fracamente conexo, mas sua conectividade depende fortemente de um conjunto pequeno de vértices de alto grau. Isso explica por que a remoção aleatória de 5\% dos vértices preserva grande parte da maior componente, enquanto a remoção dos vértices mais conectados praticamente destrói a conectividade global. A diferença entre a maior componente fraca (2.388.953 vértices) e a maior componente forte (111.881 vértices) também mostra que a direção das interações altera profundamente a interpretação da conectividade.
+
+\subsection{Relação exploratória com modelos clássicos (questão extra)}
+A comparação com Erdős--Rényi indica que esse modelo aleatório simples não reproduz o alto coeficiente de clusterização observado. A distribuição de graus com cauda pesada e presença de hubs é qualitativamente compatível com características associadas ao modelo Barabási--Albert \cite{barabasiAlbert1999}, mas o ajuste descritivo deste trabalho não demonstra que o processo gerador foi de preferência de ligação. A combinação de caminhos curtos e clusterização elevada lembra propriedades do modelo de Watts--Strogatz \cite{wattsStrogatz1998}; contudo, não foi ajustado um modelo Watts--Strogatz à rede. Essas comparações são qualitativas e exploratórias.
+
+\section{Limitações e reprodutibilidade}
+Os resultados de distância média, diâmetro e raio são amostrais: foram utilizadas 20 fontes. O coeficiente médio local foi estimado em amostra uniforme de 1.000 vértices; 732 tinham grau 1 e receberam coeficiente zero. O ataque direcionado usa ranking estático calculado antes das remoções e foi executado uma única vez, ao contrário das 30 repetições aleatórias. A comparação small-world utiliza aproximações analíticas para Erdős--Rényi, e a análise da lei de potência é descritiva. A contagem exata de triângulos não foi realizada de forma independente. Os algoritmos de caminho mínimo e árvore geradora usam pesos unitários, pois o dataset não oferece pesos. Parte dos algoritmos foi medida em subgrafos reduzidos, o que impede comparar diretamente todos os tempos como se as instâncias tivessem o mesmo tamanho.
+
+Os arquivos CSV com as distribuições completas das componentes, graus, tempos e repetições de robustez acompanham o projeto. O pipeline está organizado nos scripts numerados de 00 a 09, e os testes unitários podem ser executados com \texttt{python -m unittest discover -s tests -v}. O código-fonte, os dados utilizados, os resultados e as instruções de reprodução estão no repositório GitHub: \url{https://github.com/CoutinhoThiago/TP-Grafos-wikiTalk}. A versão editável do artigo está disponível no projeto compartilhado do Overleaf: \url{https://www.overleaf.com/project/6b02f1cae12d6bb92552f5ba/share#006f69c3fd3dad3c84416afb7e8d6cae247919afb1706f79}. Os metadados registrados para a execução indicam Python 3.15.2, igraph 1.0.0, NumPy 2.5.5, SciPy 1.18.1, Matplotlib 3.11.2 e Numba 0.68.1. O ambiente virtual não é incluído no repositório, pois deve ser recriado pelo usuário que for reproduzir os experimentos. O modelo do processador e a memória RAM não foram registrados no manifesto experimental e, portanto, não são informados aqui.
+
+\section{Conclusão}
+A análise do wiki-Talk revelou uma rede direcionada esparsa, com uma componente fracamente conexa que contém praticamente todos os vértices, mas com uma estrutura de componentes fortemente conexas muito mais fragmentada. A distribuição de graus evidencia forte heterogeneidade e presença de hubs. A comparação com Erdős--Rényi apontou clusterização muito superior e caminhos curtos, embora a razão de comprimentos não corresponda literalmente ao critério de igualdade aproximada descrito no enunciado. Os ajustes de CCDF sugerem caudas pesadas, sem comprovação estatística formal de lei de potência.
+
+O experimento de robustez foi o resultado mais expressivo: falhas aleatórias preservaram grande parte da maior componente, enquanto o ataque estático que removeu os 5\% dos vértices de maior grau praticamente desintegrou a rede. Em conjunto, os resultados mostram a importância de analisar direção, distribuição de graus, estrutura local e estratégia de remoção, além de registrar explicitamente as limitações de amostragem e aproximação.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{referencias}
+
+\end{document}

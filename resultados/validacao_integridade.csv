@@ -1,0 +1,25 @@
+﻿verificacao,status,detalhe
+Cabecalho SNAP e grafo G36,OK,N=2394385; M=5021410
+Arquivo de entrada presente e SHA-256 calculado,OK,0f3fd7bb8435ad0d46bd3cd06d2fb947c72d298a9310c8ce82b4d29ef973fb9f
+V e E em resumo estrutural,OK,V=2394385; E=5021410
+Soma do histograma vertices_grau_entrada,OK,2394385
+Soma do histograma vertices_grau_saida,OK,2394385
+Soma do histograma vertices_grau_total,OK,2394385
+Soma ponderada de graus vertices_grau_entrada,OK,5021410
+Soma ponderada de graus vertices_grau_saida,OK,5021410
+Soma ponderada de graus vertices_grau_total,OK,10042820
+Componentes em tamanhos_componentes_fracas.csv,OK,quantidade=2555; soma_vertices=2394385
+Componentes em tamanhos_componentes_fortes.csv,OK,quantidade=2281879; soma_vertices=2394385
+Coeficientes locais conferem com formula manual,OK,calculados=1000; excluidos=0; amostra=1000
+Clustering sincronizado entre amostra e Parte I,OK,amostra=0.059441863247; Parte I=0.059441863247
+Clustering sincronizado com small-world,OK,amostra=0.059441863247; small-world=0.059441863247
+Small-world usa metricas manuais,OK,L(G) deve indicar BFS manual; C(G) deve derivar da amostra de coeficientes manuais.
+"Ajustes CCDF para entrada, saida e total",OK,linhas=3
+CCDF utiliza todos os vertices no denominador,OK,entrada=2394385; saida=2394385; total=2394385
+Robustez com 30 falhas aleatorias,OK,30
+Um ataque direcionado top 5% por grau com criterio documentado,OK,"grau decrescente; em empate, ID local crescente"
+Distancia do ataque acompanhada de metodo e amostra,OK,exata: todas as fontes da maior componente
+Nove algoritmos da Parte II medidos,OK,encontrados=9; faltantes=[]
+IC95 calculados e ordenados em torno da media,OK,Intervalos podem ter limite inferior negativo pela aproximacao normal; isso nao representa tempo negativo observado.
+30 repeticoes por algoritmo,OK,BFS manual (CSR/Numba)=30; DFS manual (CSR/Numba)=30; Verificacao de Eulerianidade=30; Tarjan (implementacao propria)=30; Dijkstra (peso unitario)=30; Bellman-Ford (peso unitario)=30; Floyd-Warshall (implementacao propria)=30; Prim (implementacao propria; peso unitario)=30; Kruskal (implementacao propria; peso unitario)=30
+Nove resumos de algoritmos,OK,9

@@ -1,0 +1,8 @@
+﻿metrica,media,desvio_padrao,minimo,maximo,repeticoes_validas,valor_ataque_direcionado,metodo_ataque
+maior_componente_vertices,2184862.8666666667,14789.799928080287,2124822.0,2205532.0,30,8,exata: todas as fontes da maior componente
+maior_componente_fracao_remanescente,0.9627041597011273,0.00651674854707602,0.9362486814311132,0.97181148672883,30,3.5249961885978713e-06,exata: todas as fontes da maior componente
+maior_componente_fracao_original,0.9145692136541266,0.006190912892836448,0.8894365020994552,0.9232211768084178,30,3.3487473382691077e-06,exata: todas as fontes da maior componente
+numero_componentes,84419.36666666667,14775.569506459975,63778.0,144410.0,30,2255940,exata: todas as fontes da maior componente
+distancia_media_amostral,3.9187257479457935,0.12608367542726745,3.6844316054108575,4.112804194622443,30,2.0357142857142856,exata: todas as fontes da maior componente
+vertices_isolados,84232.53333333334,14766.448782181233,63623.0,144207.0,30,2244354,exata: todas as fontes da maior componente
+fracao_vertices_isolados,0.03711491986949289,0.0065064594595393155,0.028033854063395293,0.06354114067114165,30,0.9889174119830483,exata: todas as fontes da maior componente

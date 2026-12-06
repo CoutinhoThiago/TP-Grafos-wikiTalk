@@ -1,0 +1,7 @@
+﻿metrica,valor,observacao
+vertices_projecao_nao_direcionada,2388953,Maior componente fracamente conexa do grafo original.
+arestas_projecao_nao_direcionada,4656682,Projecao da maior componente fraca; reciprocas colapsadas e laços/paralelas removidos.
+triplas_conectadas,12593521757,Soma de grau(v)*(grau(v)-1)/2 na projecao simples.
+coeficiente_transitividade_global,0.002192440092038029,Calculado pelo igraph na projecao nao direcionada simples.
+triangulos_estimados_por_transitividade,9203514,Estimativa reconstruida por C=3*T/triplas conectadas; nao e contagem exata independente.
+tempo_segundos,11.431492600000638,"Inclui leitura, projecao e calculo."
